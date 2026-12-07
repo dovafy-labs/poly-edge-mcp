@@ -1,0 +1,43 @@
+{
+  "name": "poly-edge-mcp",
+  "version": "1.1.0",
+  "description": "Thin MCP server and starter clients for PolyEdge: deterministic Polymarket CLOB VWAP/slippage walkthroughs, NegRisk complete-set arbitrage, and Polymarket vs. Kalshi spread comparison.",
+  "homepage": "https://polyedge.dovafy.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dovafy-labs/poly-edge-mcp.git"
+  },
+  "author": "Dovafy Labs",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "poly-edge-mcp": "bin/poly-edge-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node bin/poly-edge-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "polymarket",
+    "kalshi",
+    "prediction-markets",
+    "arbitrage",
+    "orderbook",
+    "clob",
+    "vwap",
+    "slippage",
+    "x402"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
