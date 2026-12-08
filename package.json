@@ -1,7 +1,7 @@
 {
   "name": "poly-edge-mcp",
   "version": "1.1.0",
-  "description": "Thin MCP server and starter clients for PolyEdge: deterministic Polymarket CLOB VWAP/slippage walkthroughs, NegRisk complete-set arbitrage, and Polymarket vs. Kalshi spread comparison.",
+  "description": "Official Model Context Protocol (MCP) server and starter clients for PolyEdge: deterministic Polymarket CLOB VWAP/slippage walkthroughs, NegRisk complete-set arbitrage, and Polymarket vs. Kalshi spread comparison.",
   "homepage": "https://polyedge.dovafy.com",
   "repository": {
     "type": "git",

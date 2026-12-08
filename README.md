@@ -1,15 +1,94 @@
-# PolyEdge MCP Server & Polymarket / Kalshi Starter Kit
+# PolyEdge MCP Server (Polymarket & Kalshi Orderbook Analytics)
 
-Thin Model Context Protocol (MCP) server and zero-dependency starter clients for **[PolyEdge](https://polyedge.dovafy.com)**: deterministic **Polymarket** CLOB orderbook VWAP/slippage walkthroughs, NegRisk & binary complete-set arbitrage scanning, and fee-adjusted **Polymarket vs. Kalshi** spread comparison.
+[![dovafy-labs/poly-edge-mcp MCP server](https://glama.ai/mcp/servers/dovafy-labs/poly-edge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dovafy-labs/poly-edge-mcp)
+[![npm version](https://img.shields.io/npm/v/poly-edge-mcp)](https://www.npmjs.com/package/poly-edge-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-All deterministic orderbook math executes remotely on the PolyEdge API (`https://polyedge.dovafy.com`); this repository contains only the thin HTTPS MCP stdio wrapper and runnable client examples.
+Official Model Context Protocol (MCP) server and starter clients for **[PolyEdge](https://polyedge.dovafy.com)** — deterministic **Polymarket** CLOB orderbook VWAP/slippage walkthroughs, NegRisk & binary complete-set arbitrage scanning, and fee-adjusted **Polymarket vs. Kalshi** spread comparisons.
 
+- **Remote Streamable HTTP MCP Endpoint:** `https://polyedge.dovafy.com/mcp`
 - **Live 30s Slippage & Arbitrage Radar (free, no login):** https://polyedge.dovafy.com/live
 - **Engineering Guides & Fee Math:** https://polyedge.dovafy.com/guides
 - **API Docs & 9 Risk Flag Thresholds:** https://polyedge.dovafy.com/docs
 - **RapidAPI (100 free calls/mo, Pro $9/mo):** https://rapidapi.com/musicton/api/polyedge-polymarket-kalshi-arbitrage-orderbook1
 - **Apify Store Actor (Pay-per-event):** https://apify.com/dovafy/polyedge-prediction-market-scanner
 - **npm Package (`poly-edge-mcp`):** https://www.npmjs.com/package/poly-edge-mcp
+
+---
+
+## Inspect & Test on Glama
+
+View the tool catalog, quality score, and test live MCP introspection in [Glama MCP Inspector](https://glama.ai/mcp/servers/dovafy-labs/poly-edge-mcp):
+
+- Browse all 6 prediction-market tools and their JSON Schemas
+- Check server maintenance and quality score
+- Test `polyedge_sample` online without an API key
+
+---
+
+## Quick Start
+
+### Option 1: Remote Streamable HTTP MCP (zero install)
+
+Connect directly to `https://polyedge.dovafy.com/mcp` from Claude Code, Cursor, Windsurf, or any Streamable HTTP MCP client:
+
+```bash
+claude mcp add --transport http polyedge https://polyedge.dovafy.com/mcp
+```
+
+Or in `mcp.json` (pass your free RapidAPI key to unlock all 6 tools; omit `headers` to try `polyedge_sample` free):
+
+```json
+{
+  "mcpServers": {
+    "polyedge": {
+      "url": "https://polyedge.dovafy.com/mcp",
+      "headers": {
+        "X-RapidAPI-Key": "your_rapidapi_key"
+      }
+    }
+  }
+}
+```
+
+### Option 2: Local STDIO MCP Server (Claude Desktop / Cursor / Windsurf / Docker)
+
+Without any API key, `polyedge_sample` works immediately against live cached data. Supply a free RapidAPI key (`100 calls/mo`) to unlock live market search, CLOB orderbook walkthroughs, batch 10-book walkthroughs, complete-set arbitrage scanning, and Polymarket vs. Kalshi comparisons:
+
+```json
+{
+  "mcpServers": {
+    "polyedge": {
+      "command": "npx",
+      "args": ["-y", "poly-edge-mcp"],
+      "env": {
+        "POLYEDGE_RAPIDAPI_KEY": "your_rapidapi_key",
+        "POLYEDGE_RAPIDAPI_HOST": "polyedge-polymarket-kalshi-arbitrage-orderbook1.p.rapidapi.com"
+      }
+    }
+  }
+}
+```
+
+Run via Docker:
+
+```bash
+docker build -t poly-edge-mcp .
+docker run -i --rm -e POLYEDGE_RAPIDAPI_KEY="your_rapidapi_key" poly-edge-mcp
+```
+
+---
+
+## Exposed MCP Tools
+
+| Tool | Auth | Purpose |
+| --- | --- | --- |
+| `polyedge_sample` | Free (no key) | Live cached snapshot (CLOB depth walkthrough, tightest NegRisk markets, cross-venue preview) |
+| `polyedge_markets_search` | RapidAPI / x402 | Resolve keyword/category to active Polymarket `slug`, `conditionId`, `yesTokenId`, `noTokenId` |
+| `polyedge_market_depth` | RapidAPI / x402 | Walk sorted CLOB bids/asks for exact VWAP, slippage bps, 2%/5% depth, `$100-$10k` size ladder, and risk flags |
+| `polyedge_market_depth_batch` | RapidAPI / x402 | Batch-walk up to 10 CLOB orderbooks in one round trip |
+| `polyedge_arbitrage_scan` | RapidAPI / x402 | Scan top 100 active NegRisk & binary events for fee-inclusive complete-set arbitrage with APR |
+| `polyedge_markets_compare` | RapidAPI / x402 | Align Polymarket & Kalshi events with Kalshi parabolic fees (`0.07 * p * (1 - p)`), polarity/strike/expiry guards, and dual-book verification |
 
 ---
 
@@ -29,38 +108,6 @@ Real live CLOB walkthrough snapshot (`2026-12-07 09:23 UTC`) on an active Polyma
 | `$1,000` | `0.2159` | `5,095 bps` | Yes (20 CLOB levels) |
 | `$2,000` | `0.2530` | `7,689 bps` | Yes |
 | `$10,000` | `0.4003` | `17,996 bps` | Yes |
-
----
-
-## MCP Server Setup (Claude Desktop / Cursor / Windsurf)
-
-Without any API key, `polyedge_sample` works immediately against live cached data. Supply a free RapidAPI key (`100 calls/mo`) to unlock live search, orderbook depth walkthroughs, batch 10-book walkthroughs, complete-set arbitrage scanning, and Polymarket vs. Kalshi comparisons:
-
-```json
-{
-  "mcpServers": {
-    "polyedge": {
-      "command": "npx",
-      "args": ["-y", "poly-edge-mcp"],
-      "env": {
-        "POLYEDGE_RAPIDAPI_KEY": "your_rapidapi_key",
-        "POLYEDGE_RAPIDAPI_HOST": "polyedge-polymarket-kalshi-arbitrage-orderbook1.p.rapidapi.com"
-      }
-    }
-  }
-}
-```
-
-### Exposed MCP Tools
-
-| Tool | Purpose |
-| --- | --- |
-| `polyedge_sample` | Free cached live snapshot (CLOB depth walkthrough, tightest NegRisk markets, cross-venue preview) |
-| `polyedge_markets_search` | Resolve keyword/category to active Polymarket `slug`, `conditionId`, `yesTokenId`, `noTokenId` |
-| `polyedge_market_depth` | Walk sorted CLOB bids/asks for exact VWAP, slippage bps, 2%/5% depth, `$100-$10k` size ladder, and risk flags |
-| `polyedge_market_depth_batch` | Batch-walk up to 10 CLOB orderbooks in one round trip |
-| `polyedge_arbitrage_scan` | Scan top 100 active NegRisk & binary events for fee-inclusive complete-set arbitrage with APR |
-| `polyedge_markets_compare` | Align Polymarket & Kalshi events with Kalshi parabolic fees (`0.07 * p * (1 - p)`), polarity/strike/expiry guards, and dual-book verification |
 
 ---
 
@@ -95,4 +142,4 @@ See [`examples/apify/n8n_make_workflow.md`](examples/apify/n8n_make_workflow.md)
 
 ## License
 
-MIT for this thin MCP wrapper and client examples. Backend deterministic microstructure analytics remain a hosted service operated by Dovafy Labs. Not financial advice.
+MIT License. See [LICENSE](LICENSE). Not financial advice.
